@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 935, parts (i) and (iii), from the abc conjecture"
-  description: "A Lean 4 proof that the abc conjecture, in the form ABC.abc of formal-conjectures, implies parts (i) and (iii) of Erdős Problem 935 in their formal-conjectures form. With Q₂ the powerful part of an integer: for every ε > 0 and ℓ ≥ 1, Q₂(n(n+1)⋯(n+ℓ)) < n^(2+ε) for all large n; and for every ℓ ≥ 2, Q₂(n(n+1)⋯(n+ℓ)) / n^(ℓ+1) → 0. The proof follows de Weger and van de Woestijne (1999, Prop. 3.3): one application of abc gives rad(n(n+1)⋯(n+ℓ)) ≫ n^(ℓ-ε), and Q₂(N)·rad(N)² ≤ N² gives part (i); part (iii) follows from part (i). The results are conditional on the abc conjecture."
+  name: "Erdős Problem 935, parts (i) and (iii)"
+  description: "A Lean 4 proof of parts (i) and (iii) of Erdős Problem 935 in their formal-conjectures form. With Q₂ the powerful part of an integer: for every ε > 0 and ℓ ≥ 1, Q₂(n(n+1)⋯(n+ℓ)) < n^(2+ε) for all large n; and for every ℓ ≥ 2, Q₂(n(n+1)⋯(n+ℓ)) / n^(ℓ+1) → 0. The proof follows de Weger and van de Woestijne (1999, Prop. 3.3): one application of abc gives rad(n(n+1)⋯(n+ℓ)) ≫ n^(ℓ-ε), and Q₂(N)·rad(N)² ≤ N² gives part (i); part (iii) follows from part (i). The abc input is the abc theorem of openai/math (commit 0a7d702, 12 December 2026), in its constant form. Version 1 of this entry proved the same statements conditional on the abc conjecture."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -46,14 +46,7 @@ sources:
     type: "conjecture"
     id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
     relationship: "background"
-    note: "The hypothesis of every compared theorem, copied verbatim from formal-conjectures (Apache-2.0)."
-  - title: "Announced explicit abc inequality (statements_only release, 7 December 2026)"
-    authors:
-      - "Levent Alpöge"
-    type: "announcement"
-    id: "https://alpo.ge/statements_only.tar.gz"
-    relationship: "background"
-    note: "Announced without proof; if proved, it implies the hypothesis of the compared theorems. No part of the release is in this snapshot."
+    note: "Version 1 of this entry took this statement as a hypothesis. Version 2 uses the abc theorem of openai/math in its constant form (formal-conjectures `ABC.abc.variants.lt_constant_mul`)."
   - title: "Erdős Problem 935"
     authors:
       - "Thomas F. Bloom"
@@ -62,17 +55,26 @@ sources:
     relationship: "background"
     note: "Source of the problem. Erdős [Er76d, p. 32]."
 related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: "builds-on"
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (505 files under OAI/, Apache-2.0) is copied verbatim and built from source; OAI/SHA256SUMS lists the files."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/935.lean"
     relationship: "other"
-    note: "formal-conjectures (commit 599cfdf): `Erdos935.erdos_935.parts.i`, `Erdos935.erdos_935.parts.iii`, with `Erdos367.B` from 367.lean. The conclusions of the compared theorems are copied verbatim from these statements."
+    note: "formal-conjectures (commit 599cfdf): `Erdos935.erdos_935.parts.i`, `Erdos935.erdos_935.parts.iii`, with `Erdos367.B` from 367.lean. The compared statements are copied verbatim from these statements."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Wikipedia/ABC.lean"
     relationship: "other"
-    note: "formal-conjectures `ABC.abc` and `ABC.radical`: the hypothesis of the compared theorems, copied verbatim."
+    note: "formal-conjectures `ABC.abc` and `ABC.radical`: the hypothesis of version 1 of this entry."
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000027"
     relationship: "other"
-    note: "D. Veljjanoski, unconditional Lean proofs of part (ii) and the variants mahler and ell_two (repository veljjanoski/erdos935-palomar, 1 November 2026). This repository also carries a port of that proof under its Apache-2.0 licence (AbcCond/Erdos935Pell.lean, AbcCond/Erdos935Full.lean); those results are not part of this submission."
+    note: "D. Veljjanoski, unconditional Lean proofs of part (ii) and the variants mahler and ell_two (repository veljjanoski/erdos935-palomar, 1 November 2026). Branch main of this repository carries a port of that proof under its Apache-2.0 licence; it is not part of this submission."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "independent"
+    note: "Left to Solve, Lean 4 (commit 8afb54f7, 4 December 2026): formal-conjectures `ABC.abc` implies `erdos_935.parts.iii` (file reductions/Erdos935.erdos_935.parts.iii.R1.H2.R1.H2.R1.lean). The Lean here does not use it."
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs"
+    relationship: "independent"
+    note: "M. V. Prizmic, Lean 4 (commit 4181ed8c, 8 December 2026): part (i) for ℓ ≤ 2, from an explicit abc statement. The Lean here does not use it."
 status:
-  scope: "Parts (i) and (iii) of Erdős Problem 935, conditional on the abc conjecture. The repository also contains a port of an existing proof of part (ii) and two variants; they are not compared here."
+  scope: "Parts (i) and (iii) of Erdős Problem 935, with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied verbatim under OAI/ and built from source."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -80,7 +82,7 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Erdos935.erdos_935.parts.i_of_abc"
+    - declaration: "Erdos935.erdos_935.parts.i"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -88,7 +90,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator.json"
-    - declaration: "Erdos935.erdos_935.parts.iii_of_abc"
+    - declaration: "Erdos935.erdos_935.parts.iii"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -102,11 +104,11 @@ automation:
       models:
         - "claude-opus-5-5"
       framework: "Claude Code"
-      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; the port to Lean v4.34.1 with Codex, OpenAI) in a research process run by CRX."
   notes: "No human mathematician has yet checked the proofs."
 fidelity:
-  divergences: "None in the conclusions or the hypothesis: both are formal-conjectures statements, verbatim."
+  divergences: "None: the statements are formal-conjectures `Erdos935.erdos_935.parts.i` and `Erdos935.erdos_935.parts.iii`, verbatim."
 review:
   status: "agent-reviewed"
-  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+  notes: "Lean build of the derivation in Derivations.lean on Lean v4.34.1 with Mathlib d13f23b7, against the openai/math files at commit 0a7d702, with both statements in their formal-conjectures form; axiom check of both theorems (propext, Classical.choice, Quot.sound). The derivation was checked by independent AI readers for version 1. Palomar's build and Comparator check of Challenge.lean and Solution.lean follow submission. No human referee has reviewed the proofs."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."
