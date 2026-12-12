@@ -8,9 +8,9 @@ First public Lean-checked proof of part (i), conditional on abc, published 8 Dec
 
 **Earlier work.** S. D. Hughes recorded the abc bound behind part (i) on the forum thread of Problem #367 (10 June 2026). Feng et al. (arXiv:2601.22401) note that abc gives part (iii). Left to Solve holds a Lean proof that the formal-conjectures abc implies `erdos_935.parts.iii` (`lefttosolve2/open-math-agents`, commit `8afb54f7`, 4 December 2026). M. V. Prizmic posted the abc route to part (i) on 8 December 2026, with a Lean proof of part (i) for ℓ ≤ 2 (`markprizmic1-source/oeis-conjecture-proofs`, commit `4181ed8c`, 01:40 ET), six minutes before this repository was first pushed.
 
-**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (505 files), copied verbatim from `lean/` of openai/math at commit 0a7d702, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
+**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (507 files), copied from `lean/` of openai/math at commit 0a7d702 with the changes listed in `OAI/PATCHES.md`, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
 
-**Build.** Lean v4.34.1, Mathlib `d13f23b7`: `lake exe cache get && lake build`.
+**Build.** Lean v4.35.0-rc2, Mathlib `065356127b1d`: `lake exe cache get && lake build`. `OAI/PATCHES.md` lists the changes to the openai/math files for this toolchain.
 
 **History.** Version 1 (commit b64587b, branch `palomar`) proved the same statements from the abc conjecture as a hypothesis. Branch `main` also carries a port of D. Veljjanoski's unconditional proof of part (ii) and the variants `mahler` and `ell_two` (PALOMAR-2026-11-01-000027, Apache-2.0).
 
